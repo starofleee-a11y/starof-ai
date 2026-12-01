@@ -33,7 +33,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     audience: "Starters",
     price: 130000, // 3기 얼리버드 특가
     listPrice: 150000,
-    priceNote: "3기 얼리버드 특가",
+    priceNote: "3기 얼리버드 특가 · 12/1(화) 마감",
     priceLabel: "130,000원",
     unit: "1인 · 3주 4회 · 회당 2~2.5시간",
     summary: "클로드 코드 설치부터 내 업무 자동화 발표까지. 7~10명 소수 정원으로 함께하는 3주 스터디예요.",

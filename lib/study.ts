@@ -4,6 +4,8 @@ export const STUDY = {
   weeks: "3주 · 총 4회",
   people: "7~10명", // 소수 정원
   price: 130000, // 3기 얼리버드 특가 (예약 신청)
+  earlyBirdDeadline: "12/1(화)", // 얼리버드 마감일 — 화면 표기용
+  earlyBirdEndsAt: "2026-12-02T00:00:00+09:00", // 12/1(화) 자정(KST). 이 시각이 지나면 마감 카운트다운 팝업이 더 이상 안 떠요
   listPrice: 150000, // 정가 — 취소선으로 표시
   dateLabel: "12/13(일) ~ 12/27(일)",
   startDate: "2026-12-13", // 시트 '진행일' 칸 (YYYY-MM-DD)

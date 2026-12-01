@@ -53,7 +53,7 @@ export default function StudyPage() {
           </>
         }
         desc={<>설치와 셋팅을 같이 해보고, 마지막엔 본인 업무 자동화를 실제로 만들어 발표합니다. <b className="font-semibold text-brown-dark">{STUDY.people} 소수 정원</b>으로 한 분씩 막히는 곳을 바로 풀어드려요.</>}
-        chips={["강남 오프라인 3회 + 줌 1회", STUDY.weeks, `${STUDY.people} 소수 정원`, `얼리버드 ${won(STUDY.price)} (정가 ${won(STUDY.listPrice)})`, `${STUDY.dateLabel} 진행 · 예약 신청 중`]}
+        chips={["강남 오프라인 3회 + 줌 1회", STUDY.weeks, `${STUDY.people} 소수 정원`, `얼리버드 ${won(STUDY.price)} (정가 ${won(STUDY.listPrice)}) · ${STUDY.earlyBirdDeadline} 마감`, `${STUDY.dateLabel} 진행 · 예약 신청 중`]}
         aside={
           /* 히어로 사진은 한 장만 — 발표 장면을 크게 크롭해서 칸을 꽉 채워요 */
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/70 shadow-[0_30px_60px_-40px_rgba(97,66,21,.6)] md:aspect-[5/6]">
@@ -71,7 +71,7 @@ export default function StudyPage() {
         {[["일정", "#schedule"], ["결과물", "#results"], ["현장", "#gallery"], ["커리큘럼", "#curriculum"], ["포함 사항", "#included"], ["강사", "#host"], ["후기", "#reviews"], ["신청", "#apply"], ["질문", "#faq"]].map(([t, h]) => (
           <a key={h} href={h} className="rounded-full border border-brown/20 bg-white px-4 py-2 text-[13px] font-bold text-brown-dark transition hover:border-brown-dark hover:bg-brown-dark hover:text-butter">{t}</a>
         ))}
-        <span className="ml-auto rounded-full bg-brown-dark px-4 py-2 text-[13px] font-bold text-butter">3기 얼리버드 {won(STUDY.price)}</span>
+        <span className="ml-auto rounded-full bg-brown-dark px-4 py-2 text-[13px] font-bold text-butter">3기 얼리버드 {won(STUDY.price)} · {STUDY.earlyBirdDeadline} 마감</span>
       </div>
 
       {/* PROOF NUMBERS */}
@@ -96,7 +96,7 @@ export default function StudyPage() {
 
       {/* SCHEDULE */}
       <section id="schedule" className="wrap scroll-mt-20 py-24 md:py-32">
-        <SectionHead eyebrow="Schedule" title={<>{STUDY.cohort}<br />수강 일정</>} desc={<>오프라인 3회는 {STUDY.place.offline}, 온라인 1회는 {STUDY.place.online}. <b className="font-bold text-brown-dark">{STUDY.dateLabel} 진행, 회차별 일정은 아래와 같아요. 지금은 얼리버드 예약 신청 기간이에요.</b></>} />
+        <SectionHead eyebrow="Schedule" title={<>{STUDY.cohort}<br />수강 일정</>} desc={<>오프라인 3회는 {STUDY.place.offline}, 온라인 1회는 {STUDY.place.online}. <b className="font-bold text-brown-dark">{STUDY.dateLabel} 진행, 회차별 일정은 아래와 같아요. 얼리버드 특가는 {STUDY.earlyBirdDeadline} 자정에 마감돼요.</b></>} />
         <div className="grid gap-3 md:grid-cols-4">
           {STUDY.sessions.map((x, i) => {
             const dark = x.mode === "오프라인";
@@ -116,7 +116,7 @@ export default function StudyPage() {
         </div>
         <Reveal>
           <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-brown/20 bg-white p-6 md:flex-row md:items-center">
-            <p className="text-[16px] text-brown-dark">참가비 <s className="text-brown/50">{won(STUDY.listPrice)}</s> <b className="font-extrabold">얼리버드 {won(STUDY.price)}</b> · {STUDY.people} 소수 정원</p>
+            <p className="text-[16px] text-brown-dark">참가비 <s className="text-brown/50">{won(STUDY.listPrice)}</s> <b className="font-extrabold">얼리버드 {won(STUDY.price)}</b> ({STUDY.earlyBirdDeadline} 마감) · {STUDY.people} 소수 정원</p>
             <ApplyButton kind="study" className="btn-primary shrink-0">예약 신청하기</ApplyButton>
           </div>
         </Reveal>
@@ -377,7 +377,7 @@ export default function StudyPage() {
             <div className="card p-7 md:p-9">
               <p className="eyebrow">Apply</p>
               <p className="mt-2 text-[22px] font-bold text-brown-dark">{STUDY.cohort}</p>
-              <p className="mt-1 text-[14px] text-brown/75">{STUDY.dateLabel} 진행 · 얼리버드 예약 신청 중</p>
+              <p className="mt-1 text-[14px] text-brown/75">{STUDY.dateLabel} 진행 · 얼리버드 {STUDY.earlyBirdDeadline} 마감</p>
               <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-brown/10 py-5 text-[14px]">
                 <dt className="text-brown/70">참가비</dt>
                 <dd className="text-right font-bold text-brown/50"><s>{won(STUDY.listPrice)}</s></dd>
@@ -389,7 +389,7 @@ export default function StudyPage() {
                 <dd className="text-right font-bold text-brown-dark">{STUDY.people}</dd>
               </dl>
               <ApplyButton kind="study" className="btn-primary mt-6 w-full !py-4 text-[16px]">3기 예약 신청하기</ApplyButton>
-              <p className="mt-3 text-center text-[12.5px] text-brown/65">신청서는 2분이면 끝나요 · 지금 예약하면 얼리버드 특가가 적용돼요</p>
+              <p className="mt-3 text-center text-[12.5px] text-brown/65">신청서는 2분이면 끝나요 · {STUDY.earlyBirdDeadline} 자정까지 이체하면 얼리버드 특가가 적용돼요</p>
               <p className="mt-3 rounded-xl bg-paper px-4 py-3 text-center text-[13px] font-semibold text-brown-dark">📩 {ONEDAY.smsNotice}</p>
             </div>
           </Reveal>
@@ -402,7 +402,7 @@ export default function StudyPage() {
         <FAQ items={FAQS} />
       </section>
 
-      <FloatingCTA kind="study" primary="3기 예약 신청하기" secondary={{ label: "1화 교안 무료 받기", href: "#free-pdf" }} note={`얼리버드 ${won(STUDY.price)} · 12/13(일) 개강`} />
+      <FloatingCTA kind="study" primary="3기 예약 신청하기" secondary={{ label: "1화 교안 무료 받기", href: "#free-pdf" }} note={`얼리버드 ${won(STUDY.price)} · ${STUDY.earlyBirdDeadline} 마감 · 12/13(일) 개강`} />
       <ApplyModalHost kind="study" />
     </>
   );
