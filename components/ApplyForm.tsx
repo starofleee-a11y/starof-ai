@@ -16,7 +16,7 @@ const COPY: Record<Kind, { eyebrow: string; title: string; sub: string; topicLab
   study: {
     eyebrow: "Apply",
     title: `${STUDY.cohort} 예약 신청`,
-    sub: `${STUDY.dateLabel} 진행 · 얼리버드 특가 ${STUDY.price.toLocaleString("ko-KR")}원 (${STUDY.earlyBirdDeadline} 마감, 정가 ${STUDY.listPrice.toLocaleString("ko-KR")}원)`,
+    sub: `${STUDY.dateLabel} 진행 · 참가비 ${STUDY.price.toLocaleString("ko-KR")}원`,
     topicLabel: "자동화하고 싶은 실무 주제",
     topicPh: "예) 매주 월요일 영업 데이터를 엑셀로 정리해서 보고서로 만드는 일",
     topicRequired: true,

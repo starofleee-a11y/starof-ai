@@ -4,7 +4,6 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollTop from "@/components/ScrollTop";
-import EarlyBirdPopup from "@/components/EarlyBirdPopup";
 import { SITE } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -52,7 +51,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <ScrollTop />
-        <EarlyBirdPopup />
       </body>
     </html>
   );
