@@ -31,10 +31,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     short: "자동화 기초 클래스",
     en: "Claude Code Study",
     audience: "Starters",
-    price: 130000, // 3기 얼리버드 특가
-    listPrice: 150000,
-    priceNote: "3기 얼리버드 특가 · 12/1(화) 마감",
-    priceLabel: "130,000원",
+    price: 150000, // 3기 정가
+    priceLabel: "150,000원",
     unit: "1인 · 3주 4회 · 회당 2~2.5시간",
     summary: "클로드 코드 설치부터 내 업무 자동화 발표까지. 7~10명 소수 정원으로 함께하는 3주 스터디예요.",
     hook: "설치부터 막혀도 괜찮아요",
@@ -99,10 +97,10 @@ export const PRODUCTS: Record<ProductId, Product> = {
   },
 };
 
-export const FRIEND_DISCOUNT = 20000; // 지인할인 — 3기 얼리버드 기간엔 중복 적용 안 함 (hasFriendDiscount)
+export const FRIEND_DISCOUNT = 20000; // 지인할인 — 현재 꺼져 있음 (hasFriendDiscount)
 
 /** 지인할인이 적용되는 상품인지 */
-export const hasFriendDiscount = (_product: ProductId) => false; // 3기 얼리버드 특가(13만원) 기간엔 지인할인 중복 없음. 다시 켜려면 product === "study"
+export const hasFriendDiscount = (_product: ProductId) => false; // 지인할인 꺼짐. 다시 켜려면 product === "study"
 
 /** 결제 금액 계산 — 클라이언트와 서버가 같은 함수를 씁니다. friend = 지인할인 */
 export function calcAmount(product: ProductId, qty: number, friend = false): number {

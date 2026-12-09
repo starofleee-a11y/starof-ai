@@ -18,7 +18,6 @@ const RULES = [
     sub: `${won(PRODUCTS.study.price)} · ${PRODUCTS.study.unit}`,
     items: [
       "신청서 제출 후 계좌이체(입금)하시면 신청이 확정됩니다. 결제(입금) 이후에는 환불이 불가합니다.",
-      "얼리버드 특가로 결제한 경우에도 같은 규정이 적용됩니다.",
       `수강 가능 시점: ${PRODUCTS.study.access}.`,
     ],
   },
