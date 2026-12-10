@@ -38,6 +38,7 @@ export const RESOURCE_LINKS: NavLink[] = [
 
 // 헤더 메뉴. [클래스]는 두 개의 클래스를 묶은 드롭다운이에요.
 export const NAV: NavItem[] = [
+  { label: "자료", en: "Resources", children: RESOURCE_LINKS },
   {
     label: "클래스",
     en: "Classes",
@@ -48,7 +49,6 @@ export const NAV: NavItem[] = [
   },
   { href: "/consulting", label: "1:1 마케팅 자동화 컨설팅", en: "Workers" },
   { href: "/enterprise", label: "기업 AX", en: "Company" },
-  { label: "자료", en: "Resources", children: RESOURCE_LINKS },
 ];
 
 /** 드롭다운을 펼친 평평한 링크 목록 (푸터 Services — 자료 메뉴는 빼고 푸터에 따로 링크) */

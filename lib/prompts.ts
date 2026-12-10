@@ -1,8 +1,10 @@
 // 자료 > 프롬프트 페이지에 올리는 프롬프트 목록.
-// 새 프롬프트는 PROMPTS 배열 맨 앞에 추가하면 페이지 맨 위에 보여요.
+// 새 프롬프트는 PROMPTS 배열에 추가하고 date만 적으면 페이지에서 최신순으로 정렬돼요.
 export interface PromptItem {
   slug: string; // 페이지 안 앵커 (#slug) — DM 링크에 붙여 쓸 수 있어요
   title: string;
+  emoji: string;
+  date: string; // 올린 날짜 YYYY-MM-DD — 최신순/오래된순 정렬 기준
   desc: string;
   reel?: string; // 관련 인스타그램 게시물/릴스 링크
   tags?: string[];
@@ -54,7 +56,9 @@ B. 샷별 표: 13행. 각 행에 단독으로 쓸 수 있는 완전한 프롬프
 export const PROMPTS: PromptItem[] = [
   {
     slug: "anime-cooking",
-    title: "애니메 요리 몽타주 — 프롬프트 생성 브리프",
+    title: "애니메 요리 몽타주",
+    emoji: "🍳",
+    date: "2026-12-11",
     desc: "레시피만 붙여넣으면 15초 지브리풍 요리 몽타주용 Seedance 영상 프롬프트(통합 1개 + 샷별 13개)를 만들어 줘요. 클로드·ChatGPT에 그대로 붙여넣고 맨 아래 [여기에 레시피 붙여넣기]만 바꿔 쓰세요.",
     reel: "https://www.instagram.com/p/Dgx4KK4y8Rs/",
     tags: ["Seedance", "영상 프롬프트", "릴스"],
