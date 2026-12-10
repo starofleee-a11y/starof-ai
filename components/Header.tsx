@@ -42,10 +42,10 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
-          {NAV.map((n) => {
+          {NAV.map((n, ni) => {
             const pill = "relative rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors";
             if (n.children) {
-              const active = n.children.some((c) => isActive(c.href));
+              const active = n.children.some((c) => isActive(c.href)) || (n.en === "Resources" && path === "/resources");
               return (
                 // 마우스를 올리거나 키보드로 포커스하면 아래로 펼쳐지는 드롭다운
                 <div key={n.label} className="group relative">
@@ -56,7 +56,7 @@ export default function Header() {
                       <path d="m6 9 6 6 6-6" />
                     </svg>
                   </button>
-                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className={`invisible absolute top-full ${ni === NAV.length - 1 ? "right-0" : "left-0"} pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100`}>
                     <div className="w-[300px] rounded-2xl border border-brown/10 bg-cream/95 p-2 shadow-[0_24px_60px_-24px_rgba(61,42,12,.45)] backdrop-blur-xl">
                       {n.children.map((c) => {
                         const on = isActive(c.href);

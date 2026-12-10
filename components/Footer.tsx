@@ -21,6 +21,7 @@ export default function Footer() {
               <li key={n.href}><Link className="hover:text-butter" href={n.href}>{n.label}</Link></li>
             ))}
             <li><Link className="hover:text-butter" href="/#coffee-chat">무료 커피챗</Link></li>
+            <li><Link className="hover:text-butter" href="/resources">자료 · 프롬프트</Link></li>
           </ul>
         </div>
         <div>

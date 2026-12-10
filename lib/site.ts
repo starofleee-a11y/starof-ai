@@ -30,6 +30,12 @@ export interface NavItem extends Partial<NavLink> {
   children?: NavLink[]; // 있으면 드롭다운 메뉴
 }
 
+// 자료 메뉴 (/resources 하위 페이지). 자료 허브 카드와 헤더 드롭다운이 같이 써요.
+export const RESOURCE_LINKS: NavLink[] = [
+  { href: "/resources/prompts", label: "프롬프트", en: "Prompts", desc: "릴스에서 소개한 프롬프트 원문 · 복사해서 바로 쓰기" },
+  { href: "/resources/skills", label: "스킬", en: "Skills", desc: "클로드 코드 스킬 모음 · 준비 중" },
+];
+
 // 헤더 메뉴. [클래스]는 두 개의 클래스를 묶은 드롭다운이에요.
 export const NAV: NavItem[] = [
   {
@@ -42,10 +48,11 @@ export const NAV: NavItem[] = [
   },
   { href: "/consulting", label: "1:1 마케팅 자동화 컨설팅", en: "Workers" },
   { href: "/enterprise", label: "기업 AX", en: "Company" },
+  { label: "자료", en: "Resources", children: RESOURCE_LINKS },
 ];
 
-/** 드롭다운을 펼친 평평한 링크 목록 (푸터 등) */
-export const NAV_LINKS: NavLink[] = NAV.flatMap((n) => n.children ?? [n as NavLink]);
+/** 드롭다운을 펼친 평평한 링크 목록 (푸터 Services — 자료 메뉴는 빼고 푸터에 따로 링크) */
+export const NAV_LINKS: NavLink[] = NAV.filter((n) => n.en !== "Resources").flatMap((n) => n.children ?? [n as NavLink]);
 
 export const OTHER_PROJECTS = [
   {
