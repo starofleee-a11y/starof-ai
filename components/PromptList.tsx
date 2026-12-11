@@ -98,7 +98,7 @@ export default function PromptList({ items }: { items: PromptItem[] }) {
                       {p.tags.map((t) => <span key={t} className="chip">{t}</span>)}
                     </div>
                   )}
-                  <div className="mt-6 grid gap-6 md:grid-cols-[326px_minmax(0,1fr)] md:items-start">
+                  <div className={`mt-6 grid gap-6 md:items-start ${p.reel ? "md:grid-cols-[326px_minmax(0,1fr)]" : ""}`}>
                     {p.reel && (
                       <div className="order-2 min-w-0 md:order-1">
                         {src && (
@@ -113,7 +113,18 @@ export default function PromptList({ items }: { items: PromptItem[] }) {
                     )}
                     {/* 모바일(DM 링크로 들어온 방문자)에선 프롬프트가 먼저 보이게 */}
                     <div className="order-1 min-w-0 md:order-2">
-                      <PromptBox text={p.body} height={500} />
+                      {p.parts ? (
+                        <div className="grid gap-5">
+                          {p.parts.map((part) => (
+                            <section key={part.title}>
+                              <h3 className="mb-2 text-[16px] font-bold text-brown-dark">{part.title}</h3>
+                              <PromptBox text={part.body} height={170} />
+                            </section>
+                          ))}
+                        </div>
+                      ) : (
+                        <PromptBox text={p.body} height={500} />
+                      )}
                     </div>
                   </div>
                 </div>
