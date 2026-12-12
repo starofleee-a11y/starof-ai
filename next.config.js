@@ -4,5 +4,8 @@ const nextConfig = {
   async redirects() {
     return [{ source: "/workflow", destination: "/consulting", permanent: true }];
   },
+  async rewrites() {
+    return [{ source: "/boknyang", destination: "/boknyang/index.html" }];
+  },
 };
 module.exports = nextConfig;
