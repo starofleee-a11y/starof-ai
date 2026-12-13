@@ -1,0 +1,13 @@
+{
+  "name": "automation-study-1",
+  "displayName": "자동화 스터디 1회차",
+  "version": "1.0.0",
+  "description": "starof_ai 클로드 코드 업무 자동화 스터디 1회차 실습 키트. /automation-study-1:start 한 줄로 실습 스킬 설치부터 이력서·포트폴리오 아티팩트까지 단계별로 진행합니다.",
+  "author": {
+    "name": "Winter (starof_ai)",
+    "url": "https://starof-ai.com"
+  },
+  "homepage": "https://starof-ai.com/study",
+  "repository": "https://github.com/starofleee-a11y/starof-ai",
+  "keywords": ["korean", "study", "beginner", "artifact", "claude-md"]
+}
