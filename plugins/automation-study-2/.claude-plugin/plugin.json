@@ -1,0 +1,10 @@
+{
+  "name": "automation-study-2",
+  "displayName": "자동화 스터디 2회차",
+  "version": "1.0.0",
+  "description": "starof_ai 클로드 코드 업무 자동화 스터디 2회차 실습 키트. 실습 1 주간보고 자동화(캘린더·아웃룩·드라이브 엑셀·회의 스크립트 → 양식 엑셀 → 매주 금요일 메일), 실습 2 지출 정리 자동화(영수증·품의서 → 구글 시트 → 듀엣 브리핑)를 더미데이터와 함께 단계별로 진행합니다.",
+  "author": { "name": "Winter (starof_ai)", "url": "https://starof-ai.com" },
+  "homepage": "https://starof-ai.com/study",
+  "repository": "https://github.com/starofleee-a11y/starof-ai",
+  "keywords": ["korean", "study", "beginner", "weekly-report", "expense", "scheduled-task"]
+}
