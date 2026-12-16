@@ -12,7 +12,25 @@
       "source": "./plugins/automation-study-1",
       "description": "클로드 코드 설치 다음, 1회차 실습과 세팅을 한 번에: 실습 스킬 설치, ChatGPT 기억 옮기기, 나를 설명하는 md, 자동화 인포그래픽, 이력서·포트폴리오 아티팩트까지 단계별로 진행합니다.",
       "category": "education",
-      "tags": ["korean", "study", "starof_ai", "beginner"]
+      "tags": [
+        "korean",
+        "study",
+        "starof_ai",
+        "beginner"
+      ]
+    },
+    {
+      "name": "automation-study-2",
+      "displayName": "자동화 스터디 2회차",
+      "source": "./plugins/automation-study-2",
+      "description": "실습 1 주간보고 자동화(캘린더·아웃룩·드라이브 엑셀·회의 스크립트 → 양식 엑셀 → 매주 금요일 메일), 실습 2 지출 정리 자동화(드라이브 폴더에 영수증·품의서 올리기 → 구글 시트 → 듀엣 브리핑)를 더미데이터와 함께 단계별로 진행합니다.",
+      "category": "education",
+      "tags": [
+        "korean",
+        "study",
+        "starof_ai",
+        "beginner"
+      ]
     }
   ]
 }
