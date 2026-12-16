@@ -3,7 +3,7 @@
 starof_ai 「클로드 코드 업무 자동화 스터디」 2회차 실습 키트입니다. 실습 두 개와 더미데이터가 들어 있습니다.
 
 - 실습 1 · 주간보고 자동화: 구글 캘린더 · 아웃룩 메일 · 드라이브 업무일지 · 회의 녹음 스크립트 → 회사 주간보고 양식 엑셀 → 매주 금요일 17시 내 메일로
-- 실습 2 · 지출 정리 자동화: 영수증 사진 · 지출 품의서 → 양식대로 구글 시트 → 매주 월요일 9시 정리, 10시 클로드 듀엣 브리핑
+- 실습 2 · 지출 정리 자동화: 구글 드라이브 「영수증 받은함」에 영수증 사진 · 지출 품의서를 올리면 → 양식대로 구글 시트에 반영(평일 1시간마다) → 매주 월요일 10시 클로드 듀엣 브리핑
 
 ## 설치 (클로드 코드 채팅창)
 
@@ -24,9 +24,9 @@ starof_ai 「클로드 코드 업무 자동화 스터디」 2회차 실습 키�
 | `/automation-study-2:report-draft` | 주간보고 양식 채우기 (기본 더미, `실제 모드` 로 내 데이터) |
 | `/automation-study-2:report-send` | 미리보기 후 내 메일로 시범 발송 |
 | `/automation-study-2:report-schedule` | 매주 금 17:00 예약 작업 등록 |
-| `/automation-study-2:expense-extract` | 영수증 · 품의서 → 지출정리 엑셀, 확인필요 · 중복 · 품의 대조 |
-| `/automation-study-2:expense-sheet` | 구글 시트로 올리고 링크 기록 |
-| `/automation-study-2:expense-schedule` | 매주 월 09:00 예약 작업 등록 |
+| `/automation-study-2:expense-setup` | 드라이브 「영수증 받은함」 · 「처리완료」 폴더와 지출 시트 만들기 |
+| `/automation-study-2:expense-sync` | 받은함의 새 영수증 · 품의서 → 시트에 반영, 확인필요 · 중복 · 품의 대조 |
+| `/automation-study-2:expense-schedule` | 평일 9~19시 1시간마다 받은함 확인 예약 작업 등록 |
 | `/automation-study-2:expense-duet` | 듀엣 브리핑 지시문, Power BI 연동 안내 |
 | `/automation-study-2:wrap-up` | 결과 정리, 3회차 준비 |
 
