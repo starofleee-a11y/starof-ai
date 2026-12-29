@@ -12,8 +12,8 @@ export const STUDY = {
   deadline: "정원 마감 시",
   resultDate: "1/10(일) 1회차 시작",
   host: "starof_ai",
-  // 1회차 강의안 (Claude 아티팩트 공개 링크). 링크가 바뀌면 여기만 고치면 돼요.
-  deckUrl: "https://claude.ai/artifact/2j7RQK2KrP6wKzbdbKhVyb",
+  // 1회차 강의안 미리보기 (구글 슬라이드 공유 링크). 링크가 바뀌면 여기만 고치면 돼요.
+  deckUrl: "https://docs.google.com/presentation/d/1W8Bwl_-xRKxrd8Y9Ml8Z814XJ6YwKu7a1hksHRu9Hzk/edit?usp=sharing",
   place: {
     offline: "서울 (강남 인근 강의실에서 진행 예정)",
     online: "줌 (링크 개별 안내)",
