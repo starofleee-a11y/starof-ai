@@ -13,7 +13,7 @@ export default function LeadMagnet({
 }: {
   product: string;
   file?: string; // 내려받는 파일 (PDF 등)
-  link?: string; // 파일 대신 새 탭으로 여는 웹 링크 (예: 강의안 아티팩트)
+  link?: string; // 파일 대신 새 탭으로 여는 웹 링크 (예: 강의안 구글 슬라이드)
   fileName: string;
   title: string;
   desc: string;
