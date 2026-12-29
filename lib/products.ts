@@ -31,7 +31,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     short: "자동화 기초 클래스",
     en: "Claude Code Study",
     audience: "Starters",
-    price: 150000, // 3기 정가
+    price: 150000, // 4기 참가비
     priceLabel: "150,000원",
     unit: "1인 · 3주 4회 · 회당 2~2.5시간",
     summary: "클로드 코드 설치부터 내 업무 자동화 발표까지. 7~10명 소수 정원으로 함께하는 3주 스터디예요.",
@@ -39,7 +39,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     how: "셋팅을 같이 끝내고, 3주 뒤엔 내 업무 자동화를 직접 완성해 발표해요.",
     bullets: ["오프라인 3회 + 온라인 1회", "설치·터미널·권한 셋팅 동행", "내 업무 자동화 직접 완성·발표", "1:1 자동화 컨설팅 포함"],
     payable: true,
-    cta: "3기 예약 신청하기",
+    cta: "4기 예약 신청하기",
     access: "결제 후 확정된 기수 일정(3주 4회)에 수강 · 결제일로부터 12개월 이내",
   },
   oneday: {

@@ -22,7 +22,7 @@ import { ONEDAY } from "@/lib/oneday";
 
 export const metadata: Metadata = {
   title: "자동화 기초 강의 · 클로드 코드 스터디",
-  description: "클로드 코드로 내 업무를 직접 자동화해보는 3주 4회 스터디. 설치와 셋팅을 같이 하고, 마지막엔 본인 업무 자동화를 만들어 발표합니다. 1화 교안 PDF 무료.",
+  description: "클로드 코드로 내 업무를 직접 자동화해보는 3주 4회 스터디. 설치와 셋팅을 같이 하고, 마지막엔 본인 업무 자동화를 만들어 발표합니다. 4기 1/10(일) 개강, 1회차 강의안 무료 공개.",
 };
 
 const FAQS = [
@@ -61,8 +61,8 @@ export default function StudyPage() {
           </div>
         }
       >
-        <ApplyButton kind="study" className="btn-primary">3기 예약 신청하기</ApplyButton>
-        <Link href="#free-pdf" className="btn-ghost">1화 교안 무료로 받기</Link>
+        <ApplyButton kind="study" className="btn-primary">{STUDY.no} 예약 신청하기</ApplyButton>
+        <Link href="#free-pdf" className="btn-ghost">1회차 강의안 무료로 보기</Link>
       </ProductHero>
 
       {/* ANCHOR NAV */}
@@ -71,7 +71,7 @@ export default function StudyPage() {
         {[["일정", "#schedule"], ["결과물", "#results"], ["현장", "#gallery"], ["커리큘럼", "#curriculum"], ["포함 사항", "#included"], ["강사", "#host"], ["후기", "#reviews"], ["신청", "#apply"], ["질문", "#faq"]].map(([t, h]) => (
           <a key={h} href={h} className="rounded-full border border-brown/20 bg-white px-4 py-2 text-[13px] font-bold text-brown-dark transition hover:border-brown-dark hover:bg-brown-dark hover:text-butter">{t}</a>
         ))}
-        <span className="ml-auto rounded-full bg-brown-dark px-4 py-2 text-[13px] font-bold text-butter">3기 참가비 {won(STUDY.price)}</span>
+        <span className="ml-auto rounded-full bg-brown-dark px-4 py-2 text-[13px] font-bold text-butter">{STUDY.no} 참가비 {won(STUDY.price)}</span>
       </div>
 
       {/* PROOF NUMBERS */}
@@ -210,7 +210,7 @@ export default function StudyPage() {
 
       <section id="curriculum" className="scroll-mt-20 bg-paper py-24 md:py-32">
         <div className="wrap">
-          <SectionHead eyebrow="Curriculum" title={`${STUDY.weeks} 커리큘럼`} desc="회차마다 ‘끝나면 손에 남는 것’이 분명해요. 1회차에 설치, 2회차에 샘플 실습, 3회차에 내 기획안 피드백, 4회차에 발표." />
+          <SectionHead eyebrow="Curriculum" title={`${STUDY.weeks} 커리큘럼`} desc="회차마다 ‘끝나면 손에 남는 것’이 분명해요. 1회차에 설치와 첫 실습 2가지, 2회차에 실무 자동화 실습, 3회차에 1:1 컨설팅, 4회차에 발표." />
           <div className="grid gap-4 md:grid-cols-2">
             {STUDY.sessions.map((s, i) => (
               <Reveal key={s.no} delay={i * 80}>
@@ -346,11 +346,11 @@ export default function StudyPage() {
         <Reveal>
           <LeadMagnet
             product="study"
-            file="/downloads/starofai-claude-code-study-ep1.pdf"
-            fileName="StarofAI_클로드코드스터디_1화교안.pdf"
-            title="1화 강의 교안, 무료로 먼저 보세요"
-            desc="1회차 ‘설치부터 첫 배포까지’ 교안 36페이지 전체를 드려요. 이름, 휴대폰 번호, 메일을 남기면 바로 다운로드됩니다."
-            cover={<Image src="/images/study-ep1-cover.jpg" alt="1화 강의 교안 표지" width={1600} height={900} className="rounded-xl" />}
+            link={STUDY.deckUrl}
+            fileName="자동화 스터디 4기 1회차 강의안 (링크)"
+            title="1회차 강의안, 무료로 먼저 보세요"
+            desc="4기 1회차 ‘에이전트 탐구부터 설치, 실습 2가지까지’ 강의안 47장 전체를 웹에서 바로 넘겨 볼 수 있어요. 이름, 휴대폰 번호, 메일을 남기면 강의안 링크가 열립니다."
+            cover={<Image src="/images/study/ep1-cover-4.jpg" alt="4기 1회차 강의안 표지" width={1600} height={900} className="rounded-xl" />}
           />
         </Reveal>
       </section>
@@ -359,7 +359,7 @@ export default function StudyPage() {
       <section id="apply" className="scroll-mt-20 bg-paper py-24 md:py-32">
         <div className="wrap grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <div>
-            <SectionHead eyebrow="Apply" title={<>참가비 {won(STUDY.price)}<br />이체하면 바로 신청 확정</>} desc={`신청서를 보낸 뒤 ${SITE.bank.name} ${SITE.bank.number} (${SITE.bank.holder})로 이체하시면 신청이 확정돼요. 모집 인원 ${STUDY.people}, 12월 상세 일정은 확정되는 대로 문자로 안내합니다.`} />
+            <SectionHead eyebrow="Apply" title={<>참가비 {won(STUDY.price)}<br />이체하면 바로 신청 확정</>} desc={`신청서를 보낸 뒤 ${SITE.bank.name} ${SITE.bank.number} (${SITE.bank.holder})로 이체하시면 신청이 확정돼요. 모집 인원 ${STUDY.people}, 강의실 위치와 톡방 초대는 문자로 안내합니다.`} />
             <Reveal>
               <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-brown">신청 전 꼭 확인해주세요</p>
               <ol className="mt-3 space-y-3 text-[14.5px] leading-relaxed text-brown/90">
@@ -386,7 +386,7 @@ export default function StudyPage() {
                 <dt className="text-brown/70">모집 인원</dt>
                 <dd className="text-right font-bold text-brown-dark">{STUDY.people}</dd>
               </dl>
-              <ApplyButton kind="study" className="btn-primary mt-6 w-full !py-4 text-[16px]">3기 예약 신청하기</ApplyButton>
+              <ApplyButton kind="study" className="btn-primary mt-6 w-full !py-4 text-[16px]">{STUDY.no} 예약 신청하기</ApplyButton>
               <p className="mt-3 text-center text-[12.5px] text-brown/65">신청서는 2분이면 끝나요 · 이체하면 바로 신청이 확정돼요</p>
               <p className="mt-3 rounded-xl bg-paper px-4 py-3 text-center text-[13px] font-semibold text-brown-dark">📩 {ONEDAY.smsNotice}</p>
             </div>
@@ -400,7 +400,7 @@ export default function StudyPage() {
         <FAQ items={FAQS} />
       </section>
 
-      <FloatingCTA kind="study" primary="3기 예약 신청하기" secondary={{ label: "1화 교안 무료 받기", href: "#free-pdf" }} note={`참가비 ${won(STUDY.price)} · 12/13(일) 개강`} />
+      <FloatingCTA kind="study" primary={`${STUDY.no} 예약 신청하기`} secondary={{ label: "1회차 강의안 무료 보기", href: "#free-pdf" }} note={`참가비 ${won(STUDY.price)} · ${STUDY.startLabel}`} />
       <ApplyModalHost kind="study" />
     </>
   );
