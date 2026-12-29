@@ -5,7 +5,7 @@ import { logApplication } from "@/lib/sheets";
 export const runtime = "nodejs";
 
 const LABEL: Record<string, string> = {
-  study: "자동화 기초 강의 · 1화 강의 교안",
+  study: "자동화 기초 강의 · 4기 1회차 강의안",
   consulting: "1:1 마케팅 자동화 컨설팅 · 자동화 셋팅 가이드 & 커리큘럼",
 };
 
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   const fileLabel = LABEL[b.product] ?? clean(b.product, 40);
   const notice = notifySlack({
     emoji: "📥",
-    title: `무료 PDF 다운로드 · ${fileLabel}`,
+    title: `무료 자료 받기 · ${fileLabel}`,
     fields: [
       ["이름", name],
       ["휴대폰", phone],
